@@ -86,6 +86,7 @@ function access_perm_form() {
   global $REQUEST_URI;
 
   // Compile permission array:
+  $perms = array();
   foreach (module_list() as $name) {
     if (module_hook($name, "perm")) {
       $perms = array_merge($perms, module_invoke($name, "perm"));

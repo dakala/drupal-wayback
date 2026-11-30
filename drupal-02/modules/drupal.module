@@ -20,9 +20,10 @@ function drupal_render($id, $cid) {
   $theme->box("Download", $output);
 
   unset($output);
-  $handle = opendir("drupal");
+  if ($handle = @opendir("drupal")) {
   while ($file = readdir($handle)) if (ereg(".jpg", $file) || ereg(".gif", $file)) $output .= " <LI><SMALL><A HREF=\"drupal/$file\">$file</A></SMALL></LI>\n";
   closedir($handle);
+  }
   $theme->box("Screenshots", $output);
 
   $output  = "<H2>Documentation</H2>\n";

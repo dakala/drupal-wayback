@@ -33,6 +33,22 @@ versions are kept on the latest release *within their own major version*.
   are committed. CMS projects commit some scaffold files (`web/.htaccess`, etc.);
   scaffold changes after a core update are expected and should be committed.
 
+## Legacy compatibility approach
+
+Prefer fixing the *environment* to match the era over editing the code:
+- D1/D2 `.ddev/php/legacy-error-reporting.ini` restores PHP 4's default
+  `E_ALL & ~E_NOTICE` (+ hides E_DEPRECATED/E_STRICT). D3–D7 have their own
+  error handlers that already filter notices.
+- D3 `.ddev/mysql/legacy-sql-mode.cnf` turns off MySQL strict mode (MySQL 3.23
+  had none); otherwise `access_init()` cannot create the default roles.
+
+Only real warnings/fatals get code fixes, kept to one-line guards in the
+original style (e.g. `$x = array();`, `is_array()` checks, `addslashes()` not
+`mysqli_real_escape_string()`). D1–D3 use a mysqli-based `includes/database.inc`;
+any raw `mysql_*` call must go through `db_query()` and friends instead.
+D5 `module_invoke[_all]` makes the args array references so by-ref `hook_user`
+implementations work on PHP 5.3+.
+
 ## Updating
 
 `./update-drupal [all|<dir>]` from the repo root runs `composer update -W` inside

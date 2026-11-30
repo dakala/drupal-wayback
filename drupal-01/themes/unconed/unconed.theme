@@ -145,9 +145,9 @@
 
    function commentControl($sid, $title, $threshold, $mode, $order) {
      global $user;
-     $query = mysql_query("SELECT sid FROM comments WHERE sid = $sid");
+     $query = db_query("SELECT sid FROM comments WHERE sid = $sid");
 
-     if (!$query) $count = 0; else $count = mysql_num_rows($query);
+     if (!$query) $count = 0; else $count = db_num_rows($query);
      if (!isset($threshold)) $threshold = 0; 
 
      ?>

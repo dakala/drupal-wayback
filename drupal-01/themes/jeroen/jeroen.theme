@@ -244,9 +244,9 @@
 
     function commentControl($sid, $title, $treshold, $mode, $order) {
       global $user;
-      $query = mysql_query("SELECT sid FROM comments WHERE sid = $sid");
+      $query = db_query("SELECT sid FROM comments WHERE sid = $sid");
 
-      if (!$query) $count = 0; else $count = mysql_num_rows($query);
+      if (!$query) $count = 0; else $count = db_num_rows($query);
       if (!isset($treshold)) $treshold = 0; 
 ?>
 
@@ -292,8 +292,8 @@
                   </TD>
                 </TR>
 <?php
-       $result = mysql_query("SELECT COUNT(cid) FROM comments WHERE sid = $sid AND score < $treshold");
-       if ($result && $number = mysql_result($result, 0)) {
+       $result = db_query("SELECT COUNT(cid) FROM comments WHERE sid = $sid AND score < $treshold");
+       if ($result && $number = db_result($result, 0)) {
 ?>
                 <TR>
                   <TD ALIGN="center" BGCOLOR="<?php echo "$this->bgcolor2"; ?>">

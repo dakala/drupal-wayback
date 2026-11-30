@@ -382,6 +382,7 @@ function module_invoke() {
   $hook = array_shift($args);
   $function = $module .'_'. $hook;
   if (module_hook($module, $hook)) {
+    foreach ($args as $k => $v) $args[$k] = &$args[$k];
     return call_user_func_array($function, $args);
   }
 }
@@ -402,6 +403,7 @@ function module_invoke_all() {
   $return = array();
   foreach (module_implements($hook) as $module) {
     $function = $module .'_'. $hook;
+    foreach ($args as $k => $v) $args[$k] = &$args[$k];
     $result = call_user_func_array($function, $args);
     if (isset($result) && is_array($result)) {
       $return = array_merge($return, $result);
