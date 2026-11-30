@@ -23,9 +23,9 @@ Note: Username/Password: **admin / Passw0rd**
 
 ## Updating Composer-managed Drupal versions
 
-Drupal 8 through 11 use Composer constraints that stay within each project's
-major Drupal version while allowing future minor and patch releases. From the
-repository root, update all four projects with:
+Drupal 8 through 11 and Drupal CMS 1 and 2 use Composer constraints that stay
+within each project's major version while allowing future minor and patch
+releases. From the repository root, update all six projects with:
 
 ```bash
 ./update-drupal all

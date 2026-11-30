@@ -1,0 +1,50 @@
+# Drupal Wayback
+
+A runnable showcase of every major Drupal release (1 → 11, plus Drupal CMS 1 and 2),
+each in its own DDEV project with demo content. See README.md for user-facing setup.
+
+## Guiding principle
+
+Run each version as it was — **do not re-engineer** old releases. For legacy
+(non-Composer) versions, only make the minimal fixes needed for them to work on the
+PHP version DDEV provides (e.g. silencing PHP warnings in Drupal 1–3). Composer-managed
+versions are kept on the latest release *within their own major version*.
+
+## Layout
+
+| Dir | Version | PHP | DB | Managed by |
+|---|---|---|---|---|
+| drupal-01..03 | 1.x / 2.x / 3.x | 5.6 | MySQL 5.7 | raw tarball; SQL import (`database/*.sql`) |
+| drupal-04..06 | 4.7 / 5 / 6 (branch heads, `-dev`) | 5.6 | MySQL 5.7 | raw tarball |
+| drupal-07 | 7.103 (final) | 8.2 | MySQL 5.7 | raw tarball + Drush (`ddev drush-install`) |
+| drupal-08 | 8.9.20 (final, EOL) | 7.4 | MariaDB 10.11 | Composer — locked, never `update` |
+| drupal-09 | 9.5.11 (final, EOL) | 8.1 | MariaDB 10.11 | Composer — locked, never `update` |
+| drupal-10 | 10.6.x | 8.3 | MariaDB 10.11 | Composer |
+| drupal-11 | 11.4.x | 8.3 | MariaDB 10.11 | Composer |
+| drupal-cms-01 | Drupal CMS 1 (core 11.4.x) | 8.4 | MariaDB 11.8 | Composer (nginx) |
+| drupal-cms-02 | Drupal CMS 2 (core 11.4.x) | 8.4 | MariaDB 11.8 | Composer (nginx) |
+
+- Each project: `.ddev/commands/host/build.sh` (`ddev build`) does a fresh install
+  and loads demo content from `database/` (`data.php` via `drush php-script`, or SQL
+  for 1–3). Most versions ship a custom `showcase_teasers` module.
+- `images/` holds shared demo images; `showcase-images/` per legacy project.
+- Login everywhere: `admin` / `Passw0rd`.
+- `vendor/`, `web/core`, contrib are gitignored — only `composer.json`/`composer.lock`
+  are committed. CMS projects commit some scaffold files (`web/.htaccess`, etc.);
+  scaffold changes after a core update are expected and should be committed.
+
+## Updating
+
+`./update-drupal [all|<dir>]` from the repo root runs `composer update -W` inside
+DDEV for 10, 11, CMS 1, CMS 2 and `composer install` for 8/9. It stays within
+existing constraints — no major-version bumps of core or contrib (that would be
+re-engineering). Check with `ddev composer outdated --direct --minor-only`.
+
+Legacy versions (1–7) are at their final/branch-head releases; nothing to update.
+
+## Verifying a change
+
+`ddev build` in the project dir, then check the homepage returns 200 and
+`ddev drush watchdog:show --severity=Error` is clean. `build.sh` calls
+`ddev auth ssh`, which is interactive — skip it when running non-interactively.
+The first `ddev start` of a project may need a hosts-file entry (WSL: elevation prompt).
