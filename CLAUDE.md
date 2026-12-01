@@ -21,7 +21,7 @@ versions are kept on the latest release *within their own major version*.
 | drupal-09 | 9.5.11 (final, EOL) | 8.1 | MariaDB 10.11 | Composer — locked, never `update` |
 | drupal-10 | 10.6.x | 8.3 | MariaDB 10.11 | Composer |
 | drupal-11 | 11.4.x | 8.3 | MariaDB 10.11 | Composer |
-| drupal-12 | 12.0.0-rc (pre-release) | 8.5 | MariaDB 10.11 | Composer (`@rc`, Drush `14.x-dev`) |
+| drupal-12 | 12.0.0-rc (pre-release) | 8.5 | MariaDB 10.11 | Composer (`@rc`, Drush `^14.0@dev`) |
 | drupal-cms-01 | Drupal CMS 1 (core 11.4.x) | 8.4 | MariaDB 11.8 | Composer (nginx) |
 | drupal-cms-02 | Drupal CMS 2 (core 11.4.x) | 8.4 | MariaDB 11.8 | Composer (nginx) |
 

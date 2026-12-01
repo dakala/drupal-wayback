@@ -1,8 +1,10 @@
 #!/usr/bin/env sh
 
-## Description: [CUSTOM] Install Drupal and set up the ilms.
+## Description: [CUSTOM] Install Drupal 12 and create demo content.
 ## Usage: build
 ## Example: "ddev build"
+
+set -eu
 
 ddev start
 ddev auth ssh

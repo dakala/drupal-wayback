@@ -46,6 +46,6 @@ caches. For a fresh checkout, use `ddev build` in the project directory to
 install and seed the showcase site after updating dependencies.
 
 Drupal 12 tracks its pre-release (`^12.0@rc`) and Drush 14, which has no
-release yet (`14.x-dev`). Once Drupal 12.0.0 and Drush 14 are stable, change
+release yet (`^14.0@dev`, currently the 14.x branch). Once Drupal 12.0.0 and Drush 14 are stable, change
 those constraints in `drupal-12/composer.json` to `^12.0` and `^14`, set
 `minimum-stability` back to `stable`, and run `./update-drupal drupal-12`.
