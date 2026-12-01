@@ -1,0 +1,16 @@
+name: 'Showcase content'
+description: 'Basic page content type with a teaser summary, and the promoted-content front page.'
+type: 'Content type'
+# Drupal 12's Standard recipe creates no content types, removes the
+# text_with_summary field type and points the front page at /admin/welcome.
+install:
+  - node
+  - text
+  - views
+config:
+  actions:
+    views.view.promoted_content:
+      setStatus: true
+    system.site:
+      simpleConfigUpdate:
+        page.front: /node

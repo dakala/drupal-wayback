@@ -1,0 +1,6 @@
+# Drupal 3.x was written for MySQL 3.23, which had no strict mode: inserts that
+# omit a NOT NULL column without a default (e.g. access_init() creating the
+# default roles) silently got an empty value. Disable strict mode instead of
+# rewriting the queries.
+[mysqld]
+sql_mode = NO_ENGINE_SUBSTITUTION

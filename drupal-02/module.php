@@ -1,8 +1,9 @@
 <?php
 
-$mod = $_GET['mod'];
-
 include_once "includes/common.inc";
-module_execute($mod, "page");
+
+$mod = isset($_GET['mod']) ? $_GET['mod'] : '';
+
+if ($mod) module_execute($mod, "page");
 
 ?>

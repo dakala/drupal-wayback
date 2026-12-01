@@ -1,5 +1,10 @@
 <?php
 
+// Emulate register_globals (on by default in PHP 4): request variables exist
+// before the application sets its own globals, so $theme, $user and config win.
+extract($_GET, EXTR_OVERWRITE);
+extract($_POST, EXTR_OVERWRITE);
+
 // dakala - todo:
 extract($_SERVER);
 

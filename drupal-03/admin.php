@@ -2,6 +2,7 @@
 
 include_once "includes/common.inc";
 
+
 function status($message) {
   if ($message) return "<B>Status:</B> $message<HR>\n";
 }

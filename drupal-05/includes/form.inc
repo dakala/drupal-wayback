@@ -1117,6 +1117,7 @@ function theme_password_confirm($element) {
  * Expand a password_confirm field into two text boxes.
  */
 function expand_password_confirm($element) {
+  if (!is_array($element['#value'])) $element['#value'] = array('pass1' => '', 'pass2' => '');
   $element['pass1'] =  array(
     '#type' => 'password',
     '#title' => t('Password'),

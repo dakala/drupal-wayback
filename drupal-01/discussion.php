@@ -283,13 +283,6 @@ global $id, $pid, $sid, $subject, $comment, $mode, $order, $threshold, $moderate
 include "includes/common.inc";
 include "includes/comment.inc";
 
-if($_POST) {
-  extract($_POST);
-}
-
-if (!isset($op)) {
-  extract($_GET);
-}
 
 // Security check:
 if (strstr($id, " ") || strstr($pid, " ") || strstr($sid, " ") || strstr($mode, " ") || strstr($order, " ") || strstr($threshold, " ")) {

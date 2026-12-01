@@ -18,9 +18,10 @@ function drupal_page() {
    <H2>Screenshots</H2>
   ";
 
-  $handle = opendir("drupal");
+  if ($handle = @opendir("drupal")) {
   while ($file = readdir($handle)) if (ereg(".jpg", $file) || ereg(".gif", $file)) $output .= " <LI><SMALL><A HREF=\"drupal/$file\">$file</A></SMALL></LI>\n";
   closedir($handle);
+  }
 
   $output .= "
    <H2>Demo</H2>

@@ -4,21 +4,28 @@ class User {
   function User($userid, $passwd = "") {
     $result = db_query("SELECT * FROM users WHERE LOWER(userid) = LOWER('$userid') && passwd = PASSWORD('$passwd') && STATUS = 2");
     if (db_num_rows($result) == 1) {
-      foreach (db_fetch_row($result) as $key=>$value) { $field = mysql_field_name($result, $key); $this->$field = stripslashes($value); $this->field[] = $field; }
-      db_query("UPDATE users SET last_access = '". time() ."', last_host = '$_SERVER[REMOTE_HOST]' WHERE id = $this->id");
+      foreach (db_fetch_row($result) as $key=>$value) { $fieldInfo = $result->fetch_field_direct($key); $field = $fieldInfo->name; $this->$field = stripslashes($value); $this->field[] = $field; }
+      $remote_host = isset($_SERVER['REMOTE_HOST']) ? $_SERVER['REMOTE_HOST'] : $_SERVER['REMOTE_ADDR'];
+      db_query("UPDATE users SET last_access = '". time() ."', last_host = '$remote_host' WHERE id = $this->id");
     }
   }
 }
 
+function user_init() {
+  global $user;
+  if (session_status() !== PHP_SESSION_ACTIVE) session_start();
+  $user = isset($_SESSION['user']) ? $_SESSION['user'] : NULL;
+}
+
 function user_save($data, $id = 0) {
-  global $user, $mysqli;
+  global $user;
   $query = '';
   foreach ($data as $key => $value) {
     if ($key == "passwd") {
       // Use MySQL's PASSWORD() function, but note: it's deprecated and not recommended for new code.
-      $query .= "$key = PASSWORD('" . $mysqli->real_escape_string($value) . "'), ";
+      $query .= "$key = PASSWORD('" . addslashes($value) . "'), ";
     } else {
-      $query .= "$key = '" . $mysqli->real_escape_string($value) . "', ";
+      $query .= "$key = '" . addslashes($value) . "', ";
     }
   }
 
@@ -27,10 +34,9 @@ function user_save($data, $id = 0) {
   $last_access = time();
 
   if (empty($id)) {
-    $query .= " last_access = '$last_access', last_host = '" . $mysqli->real_escape_string($last_host) . "'";
-    db_query("INSERT INTO users SET $query last_access = '$last_access', last_host = '" . $mysqli->real_escape_string($last_host) . "'");
+    db_query("INSERT INTO users SET $query last_access = '$last_access', last_host = '" . addslashes($last_host) . "'");
   } else {
-    db_query("UPDATE users SET $query last_access = '$last_access', last_host = '" . $mysqli->real_escape_string($last_host) . "' WHERE id = " . intval($id));
+    db_query("UPDATE users SET $query last_access = '$last_access', last_host = '" . addslashes($last_host) . "' WHERE id = " . intval($id));
     $result = db_query("SELECT * FROM users WHERE id = " . intval($id) . " AND status = 2");
     if (db_num_rows($result) == 1) {
       $row = db_fetch_array($result);

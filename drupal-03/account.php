@@ -506,13 +506,6 @@ function account_track_site() {
 // dakala - start
 global $op, $edit, $user, $name, $hash, $userid, $HTTP_REFERER;
 
-if ($_POST) {
-  extract($_POST);
-}
-
-if ($_GET) {
-  extract($_GET);
-}
 // dakala - end
 
 switch ($op) {

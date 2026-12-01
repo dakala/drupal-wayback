@@ -90,9 +90,6 @@ function node_history($node) {
 // dakala - start
 global $title, $theme, $op, $status;
 
-if ($_GET) {
-  extract($_GET);
-}
 // dakala - end
 
 $number = ($title ? db_result(db_query("SELECT COUNT(nid) FROM node WHERE title = '$title' AND status = $status[posted]")) : 1);

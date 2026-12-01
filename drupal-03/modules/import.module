@@ -86,7 +86,7 @@ function import_feed_block($feed) {
 }
 
 function import_block() {
-  return array_merge(import_get_bundles(), import_get_feeds());
+  return array_merge((array) import_get_bundles(), (array) import_get_feeds());
 }
 
 function import_get_bundles($attributes = 0) {
