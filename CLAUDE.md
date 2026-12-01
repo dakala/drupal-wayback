@@ -64,6 +64,10 @@ Demo content, not core, carries the presentation: teaser images use an inline
 D4/D5/D6 demo nodes are stored as Full HTML. Don't patch core `theme.inc` or
 the bundled themes for layout.
 
+D1–D3 full story pages print the abstract (`abstrakt`) *then* the body, by
+design. So the demo body must not repeat the abstract or its image: the body
+continues where the abstract stops and carries no image of its own.
+
 ## Updating
 
 `./update-drupal [all|<dir>]` from the repo root runs `composer update -W` inside
