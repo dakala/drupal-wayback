@@ -6,9 +6,7 @@ $articles = [
   [
     'title' => 'How artificial intelligence is reshaping everyday life',
     'teaser' => 'Artificial intelligence has become an essential part of everyday life, seamlessly embedded in homes, workplaces, and public spaces. Smart assistants, powered by advanced natural language processing, understand context and intent, making interactions more intuitive and productive. AI-driven automation handles routine tasks, freeing people to focus on creativity and problem-solving.',
-    'body' => 'Artificial intelligence has become an essential part of everyday life, seamlessly embedded in homes, workplaces, and public spaces. Smart assistants, powered by advanced natural language processing, understand context and intent, making interactions more intuitive and productive. AI-driven automation handles routine tasks, freeing people to focus on creativity and problem-solving.
-    
-    In healthcare, AI systems analyze vast datasets to assist in diagnostics, personalize treatment plans, and predict outbreaks. Doctors and researchers rely on machine learning models to identify patterns that were previously undetectable, leading to earlier interventions and improved patient outcomes. AI-powered robots and virtual nurses provide support, especially in underserved areas.
+    'body' => 'In healthcare, AI systems analyze vast datasets to assist in diagnostics, personalize treatment plans, and predict outbreaks. Doctors and researchers rely on machine learning models to identify patterns that were previously undetectable, leading to earlier interventions and improved patient outcomes. AI-powered robots and virtual nurses provide support, especially in underserved areas.
     
     Education has been transformed by adaptive learning platforms that tailor content to individual students’ needs and learning styles. AI tutors offer real-time feedback, helping learners overcome challenges and stay motivated. Teachers use analytics to track progress and adjust their methods, ensuring that no student is left behind.
     
@@ -19,9 +17,7 @@ $articles = [
   [
     'title' => 'The enduring magic of Glastonbury',
     'teaser' => 'Glastonbury delivered another unforgettable chapter in the festival’s storied history, drawing music lovers from around the globe to Somerset’s iconic Worthy Farm. Each edition was marked by a diverse and electrifying lineup, with headline performances from both legendary acts and rising stars. The Pyramid Stage saw a triumphant return of classic rock icons, while the Other Stage pulsed with the energy of cutting-edge electronic and hip-hop artists, ensuring there was something for every musical taste.',
-    'body' => 'Glastonbury delivered another unforgettable chapter in the festival’s storied history, drawing music lovers from around the globe to Somerset’s iconic Worthy Farm. Each edition was marked by a diverse and electrifying lineup, with headline performances from both legendary acts and rising stars. The Pyramid Stage saw a triumphant return of classic rock icons, while the Other Stage pulsed with the energy of cutting-edge electronic and hip-hop artists, ensuring there was something for every musical taste.
-    
-    Beyond the music, Glastonbury continued its tradition of championing sustainability and community spirit. Festival organizers introduced new eco-friendly initiatives, including expanded recycling programs and innovative renewable energy solutions powering much of the site. Attendees embraced these efforts, making the festival one of the greenest yet.
+    'body' => 'Beyond the music, Glastonbury continued its tradition of championing sustainability and community spirit. Festival organizers introduced new eco-friendly initiatives, including expanded recycling programs and innovative renewable energy solutions powering much of the site. Attendees embraced these efforts, making the festival one of the greenest yet.
     
     Art installations and immersive experiences dotted the landscape, transforming fields into vibrant galleries and interactive playgrounds. Workshops, talks, and wellness activities offered festival-goers opportunities for reflection and connection, reinforcing Glastonbury’s reputation as more than just a music festival—it’s a celebration of creativity, activism, and togetherness.
     
@@ -31,7 +27,7 @@ $articles = [
   [
     'title' => "Arsenal's return to the summit",
     'teaser' => "Arsenal's 2025/2026 Premier League triumph ended a 22-year wait and marked the culmination of a patient rebuilding project. A balanced squad, a clear tactical identity, and the maturity to handle pressure carried the club through a demanding campaign and restored the championship to north London.",
-    'body' => "<p>Arsenal's 2025/2026 Premier League triumph ended a 22-year wait for the title and marked the culmination of a patient rebuilding project. Years of investment in young players, modern recruitment, and a clear footballing identity finally produced a side capable of sustaining a championship challenge from the opening weeks to the final run-in.</p>
+    'body' => "<p>Years of investment in young players, modern recruitment, and a clear footballing identity finally produced a side capable of sustaining a championship challenge from the opening weeks to the final run-in.</p>
 
 <p>The team combined disciplined possession with aggressive pressing and a defence built to control matches rather than merely survive them. Established leaders guided a core of players who had developed together, while competition for places ensured that injuries and fixture congestion did not derail the campaign. Important victories against direct rivals strengthened belief inside the squad and convinced supporters that the long wait could truly end.</p>
 
@@ -42,7 +38,7 @@ $articles = [
   [
     'title' => 'The global rise of Nollywood',
     'teaser' => "Nollywood has grown from a resourceful home-video industry into one of the world's most energetic centres of film and television. Its storytellers, actors, and producers have built a vast audience by reflecting Nigerian life while embracing streaming platforms, international partnerships, and a confident new generation of creative talent.",
-    'body' => "<p>Nollywood has grown from a resourceful home-video industry into one of the world's most energetic centres of film and television. Early filmmakers worked with limited budgets, rapid production schedules, and direct distribution networks, yet they created stories that audiences recognised immediately. Family, ambition, faith, comedy, romance, and social change were presented through a distinctly Nigerian lens.</p>
+    'body' => "<p>Early filmmakers worked with limited budgets, rapid production schedules, and direct distribution networks, yet they created stories that audiences recognised immediately. Family, ambition, faith, comedy, romance, and social change were presented through a distinctly Nigerian lens.</p>
 
 <p>That closeness to its audience became the industry's greatest strength. Films circulated across Africa and throughout the diaspora, giving viewers characters, languages, and settings that had often been absent from imported entertainment. The industry created opportunities for thousands of actors, writers, technicians, designers, musicians, and entrepreneurs while demonstrating that popular culture could also be a major source of employment.</p>
 
@@ -53,7 +49,7 @@ $articles = [
   [
     'title' => "Poland's transformation into a European leader",
     'teaser' => "Since the fall of communism, Poland has transformed its economy, strengthened democratic institutions, and become an increasingly influential member of the European Union. Its experience shows how entrepreneurship, education, infrastructure, and integration with neighbouring markets can reshape a country within a generation.",
-    'body' => "<p>Since the fall of communism, Poland has undergone one of Europe's most significant political and economic transformations. The transition from a centrally planned system was often difficult, but it released entrepreneurial energy and connected Polish businesses with international markets. New institutions, private investment, and a growing services sector gradually changed the structure of the economy.</p>
+    'body' => "<p>The transition from a centrally planned system was often difficult, but it released entrepreneurial energy and connected Polish businesses with international markets. New institutions, private investment, and a growing services sector gradually changed the structure of the economy.</p>
 
 <p>Membership of the European Union accelerated that process. Investment in roads, railways, cities, universities, and digital infrastructure improved connections within the country and across its borders. Polish companies became important parts of European supply chains, while workers and students gained opportunities to build experience throughout the continent and bring skills, capital, and ideas home.</p>
 
@@ -75,8 +71,11 @@ $article_images = [
 foreach ($articles as $index => $article) {
   $article = (object) $article;
   $image = $article_images[$index];
-  $article->teaser = '<img class="showcase-teaser-image" src="/showcase-images/' . $image['file'] . '" alt="' . $image['alt'] . '" width="240" height="135" style="float:left;width:240px;max-width:42%;height:auto;margin:0 1em .5em 0">' . $article->teaser;
-  $article->body = '<p><img src="/showcase-images/' . $image['file'] . '" alt="' . $image['alt'] . '" width="1200" height="675" style="display:block;max-width:100%;height:auto;margin:0 0 1.5em;border-radius:10px"></p>' . $article->body;
+  // The teaser leads the body, ended by <!--break-->, so it survives an edit
+  // (Drupal regenerates the teaser from the body on save). The wrapper keeps
+  // the floated image from spilling into the next teaser on listings.
+  $article->teaser = '<div style="overflow:hidden"><img class="showcase-teaser-image" src="/showcase-images/' . $image['file'] . '" alt="' . $image['alt'] . '" width="240" height="135" style="float:left;width:240px;max-width:42%;height:auto;margin:0 1em .5em 0">' . $article->teaser . '</div>';
+  $article->body = $article->teaser . "<!--break-->\n\n" . $article->body;
 
   $node = new stdClass();
   $node->type = 'story';

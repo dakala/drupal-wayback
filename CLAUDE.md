@@ -61,7 +61,10 @@ must also seed matching `sequences` rows.
 
 Demo content, not core, carries the presentation: teaser images use an inline
 `float:left` style; D1/D2 allow `<IMG><P>` in `$allowed_html` (site .conf);
-D4/D5/D6 demo nodes are stored as Full HTML. Don't patch core `theme.inc` or
+D4/D5/D6 demo nodes are stored as Full HTML,
+and each body starts with its teaser (`<div style="overflow:hidden">` + small
+floated image + intro) ended by `<!--break-->`, because these versions rebuild
+the teaser from the body on save. Don't patch core `theme.inc` or
 the bundled themes for layout.
 
 D1–D3 full story pages print the abstract (`abstrakt`) *then* the body, by
