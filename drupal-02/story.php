@@ -1,5 +1,10 @@
 <?php
 
+// Emulate register_globals: request variables exist before any code runs.
+if (!$op) {
+  extract($_GET);
+}
+
 include_once "includes/common.inc";
 include_once "includes/story.inc";
 
@@ -18,9 +23,6 @@ function story_render($id, $cid) {
 }
 
 global $op, $cid;
-if (!$op) {
-  extract($_GET);
-}
 
 switch($op) {
   case t("Preview comment"):

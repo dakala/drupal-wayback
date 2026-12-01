@@ -86,6 +86,7 @@ foreach ($articles as $index => $article) {
   $node->uid = 1;
   $node->status = 1;
   $node->promote = 1;
+  $node->format = 2;
   $node->sticky = 0;
 
   node_object_prepare($node);

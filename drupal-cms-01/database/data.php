@@ -120,8 +120,6 @@ foreach ($article_images as $image) {
 }
 
 foreach ($articles as $index => $article) {
-  $image = $article_images[$index];
-  $article['body'] = '<drupal-media data-entity-type="media" data-entity-uuid="' . $featured_images[$index]['uuid'] . '" data-view-mode="default" alt="' . $image['alt'] . '"></drupal-media>' . $article['body'];
   $page = Node::create([
     'type' => 'page',
     'title' => $article['title'],

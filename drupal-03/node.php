@@ -1,5 +1,10 @@
 <?php
 
+// Emulate register_globals: request variables exist before any code runs.
+if ($_GET) {
+  extract($_GET);
+}
+
 include_once "includes/common.inc";
 
 page_header();
@@ -90,9 +95,6 @@ function node_history($node) {
 // dakala - start
 global $title, $theme, $op, $status;
 
-if ($_GET) {
-  extract($_GET);
-}
 // dakala - end
 
 $number = ($title ? db_result(db_query("SELECT COUNT(nid) FROM node WHERE title = '$title' AND status = $status[posted]")) : 1);

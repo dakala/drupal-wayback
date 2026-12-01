@@ -1,5 +1,14 @@
 <?php
 
+// Emulate register_globals: request variables exist before any code runs.
+if ($_POST) {
+  extract($_POST);
+}
+
+if ($_GET) {
+  extract($_GET);
+}
+
 include_once "includes/common.inc";
 
 page_header();
@@ -506,13 +515,6 @@ function account_track_site() {
 // dakala - start
 global $op, $edit, $user, $name, $hash, $userid, $HTTP_REFERER;
 
-if ($_POST) {
-  extract($_POST);
-}
-
-if ($_GET) {
-  extract($_GET);
-}
 // dakala - end
 
 switch ($op) {

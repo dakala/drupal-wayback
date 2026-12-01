@@ -49,6 +49,15 @@ any raw `mysql_*` call must go through `db_query()` and friends instead.
 D5 `module_invoke[_all]` makes the args array references so by-ref `hook_user`
 implementations work on PHP 5.3+.
 
+D1–D3 emulate register_globals with `extract($_GET/$_POST)` at the very top of
+each entry script, before any include, so the app's own globals (`$theme`,
+`$user`, config) always win over request parameters, as they did originally.
+
+Demo content, not core, carries the presentation: teaser images use an inline
+`float:left` style; D1/D2 allow `<IMG><P>` in `$allowed_html` (site .conf);
+D4/D5/D6 demo nodes are stored as Full HTML. Don't patch core `theme.inc` or
+the bundled themes for layout.
+
 ## Updating
 
 `./update-drupal [all|<dir>]` from the repo root runs `composer update -W` inside

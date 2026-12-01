@@ -1,5 +1,14 @@
 <?php
 
+// Emulate register_globals: request variables exist before any code runs.
+if($_POST) {
+  extract($_POST);
+}
+
+if (!$op) {
+  extract($_GET);
+}
+
 include "includes/common.inc";
 
 function account_get_user($uname) {
@@ -557,13 +566,6 @@ function account_track_site() {
 // Declare global variables here.
 global $name, $hash, $op, $userid, $passwd, $email, $edit, $user, $topic;
 
-if($_POST) {
-  extract($_POST);
-}
-
-if (!$op) {
-  extract($_GET);
-}
 
 // Security check:
 if (strstr($name, " ") || strstr($hash, " ")) {

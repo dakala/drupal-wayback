@@ -1,5 +1,14 @@
 <?php
 
+// Emulate register_globals: request variables exist before any code runs.
+if($_POST) {
+  extract($_POST);
+}
+
+if (!isset($op)) {
+  extract($_GET);
+}
+
 function discussion_moderate($moderate) {
   global $user, $comment_votes;
 
@@ -283,13 +292,6 @@ global $id, $pid, $sid, $subject, $comment, $mode, $order, $threshold, $moderate
 include "includes/common.inc";
 include "includes/comment.inc";
 
-if($_POST) {
-  extract($_POST);
-}
-
-if (!isset($op)) {
-  extract($_GET);
-}
 
 // Security check:
 if (strstr($id, " ") || strstr($pid, " ") || strstr($sid, " ") || strstr($mode, " ") || strstr($order, " ") || strstr($threshold, " ")) {
