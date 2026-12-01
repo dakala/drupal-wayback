@@ -49,9 +49,15 @@ any raw `mysql_*` call must go through `db_query()` and friends instead.
 D5 `module_invoke[_all]` makes the args array references so by-ref `hook_user`
 implementations work on PHP 5.3+.
 
-D1–D3 emulate register_globals with `extract($_GET/$_POST)` at the very top of
-each entry script, before any include, so the app's own globals (`$theme`,
-`$user`, config) always win over request parameters, as they did originally.
+D1–D3 emulate register_globals once, with `extract($_GET)` then `extract($_POST)`
+at the very top of `includes/common.inc` (every entry script includes it at file
+scope), so the app's own globals (`$theme`, `$user`, config) always win over
+request parameters, as they did originally. Don't add per-script `extract()`.
+
+D1 is a snapshot taken mid-rename of the stories column `content` → `abstrakt`:
+the schema uses `abstrakt`, so SQL must too (PHP variable names can stay).
+D4/D5 allocate IDs via `db_next_id()`, so demo data that hard-codes nids/vids/uids
+must also seed matching `sequences` rows.
 
 Demo content, not core, carries the presentation: teaser images use an inline
 `float:left` style; D1/D2 allow `<IMG><P>` in `$allowed_html` (site .conf);

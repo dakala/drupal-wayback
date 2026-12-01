@@ -1,14 +1,5 @@
 <?php
 
-// Emulate register_globals: request variables exist before any code runs.
-if($_POST) {
-  extract($_POST);
-}
-
-if (!isset($op)) {
-  extract($_GET);
-}
-
 function discussion_moderate($moderate) {
   global $user, $comment_votes;
 

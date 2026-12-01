@@ -134,7 +134,7 @@ function submit_submit($subject, $content, $article, $category) {
   watchdog("story", "story: added '$subject'");
   
   // Add submission to SQL table:
-  db_query("INSERT INTO stories (author, subject, content, article, category, timestamp) VALUES ('$user->id', '". check_input($subject) ."', '". check_input($content) ."', '". check_input($article) ."', '". check_input($category) ."', '". time() ."')");
+  db_query("INSERT INTO stories (author, subject, abstrakt, article, category, timestamp) VALUES ('$user->id', '". check_input($subject) ."', '". check_input($content) ."', '". check_input($article) ."', '". check_input($category) ."', '". time() ."')");
   
   // Display confirmation message:
   $theme->header(); 

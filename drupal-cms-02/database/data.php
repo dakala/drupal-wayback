@@ -6,7 +6,14 @@ use Drupal\node\Entity\Node;
 
 // Match the other showcase sites by using Drupal's promoted-content listing
 // as the home page.
-\Drupal::service('config.installer')->installDefaultConfig('module', 'node');
+// Only add the frontpage view (node's optional config) if the CMS didn't ship it;
+// re-installing node's default config would overwrite settings the recipes changed.
+if (!\Drupal::entityTypeManager()->getStorage('view')->load('frontpage')) {
+  $node_optional = new \Drupal\Core\Config\FileStorage(\Drupal::service('extension.list.module')->getPath('node') . '/config/optional');
+  \Drupal::entityTypeManager()->getStorage('view')
+    ->createFromStorageRecord($node_optional->read('views.view.frontpage'))
+    ->save();
+}
 \Drupal::configFactory()
   ->getEditable('system.site')
   ->set('page.front', '/node')

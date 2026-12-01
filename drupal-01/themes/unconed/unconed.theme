@@ -107,7 +107,7 @@
     <?php  
    }
 
-   function article($story, $reply) {
+   function article($story, $reply = "") {
      global $anonymous;
 
      $timestamp = format_date($story->timestamp);

@@ -1,14 +1,5 @@
 <?php
 
-// Emulate register_globals: request variables exist before any code runs.
-if($_POST) {
-  extract($_POST);
-}
-
-if (!$op) {
-  extract($_GET);
-}
-
 include "includes/common.inc";
 
 function account_get_user($uname) {

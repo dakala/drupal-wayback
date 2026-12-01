@@ -1,10 +1,5 @@
 <?php
 
-// Emulate register_globals: request variables exist before any code runs.
-if (!$op) {
-  extract($_GET);
-}
-
 include_once "includes/common.inc";
 include_once "includes/story.inc";
 

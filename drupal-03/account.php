@@ -1,14 +1,5 @@
 <?php
 
-// Emulate register_globals: request variables exist before any code runs.
-if ($_POST) {
-  extract($_POST);
-}
-
-if ($_GET) {
-  extract($_GET);
-}
-
 include_once "includes/common.inc";
 
 page_header();

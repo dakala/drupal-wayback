@@ -4,6 +4,8 @@
  * Implements hook_page_attachments().
  */
 function showcase_teasers_page_attachments(array &$attachments): void {
+  // The attachment depends on whether this is the front page.
+  $attachments['#cache']['contexts'][] = 'url.path.is_front';
   if (\Drupal::service('path.matcher')->isFrontPage()) {
     $attachments['#attached']['library'][] = 'showcase_teasers/frontpage';
   }
