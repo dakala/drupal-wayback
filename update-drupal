@@ -4,7 +4,7 @@ set -euo pipefail
 
 readonly repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 readonly requested_project="${1:-all}"
-readonly projects=(drupal-08 drupal-09 drupal-10 drupal-11 drupal-cms-01 drupal-cms-02)
+readonly projects=(drupal-08 drupal-09 drupal-10 drupal-11 drupal-12 drupal-cms-01 drupal-cms-02)
 
 update_project() {
     local project="$1"
@@ -37,11 +37,11 @@ case "${requested_project}" in
             update_project "${project}"
         done
         ;;
-    drupal-08|drupal-09|drupal-10|drupal-11|drupal-cms-01|drupal-cms-02)
+    drupal-08|drupal-09|drupal-10|drupal-11|drupal-12|drupal-cms-01|drupal-cms-02)
         update_project "${requested_project}"
         ;;
     *)
-        echo "Usage: $0 [all|drupal-08|drupal-09|drupal-10|drupal-11|drupal-cms-01|drupal-cms-02]" >&2
+        echo "Usage: $0 [all|drupal-08|drupal-09|drupal-10|drupal-11|drupal-12|drupal-cms-01|drupal-cms-02]" >&2
         exit 2
         ;;
 esac

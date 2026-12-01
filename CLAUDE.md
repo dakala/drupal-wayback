@@ -1,6 +1,6 @@
 # Drupal Wayback
 
-A runnable showcase of every major Drupal release (1 → 11, plus Drupal CMS 1 and 2),
+A runnable showcase of every major Drupal release (1 → 12, plus Drupal CMS 1 and 2),
 each in its own DDEV project with demo content. See README.md for user-facing setup.
 
 ## Guiding principle
@@ -21,6 +21,7 @@ versions are kept on the latest release *within their own major version*.
 | drupal-09 | 9.5.11 (final, EOL) | 8.1 | MariaDB 10.11 | Composer — locked, never `update` |
 | drupal-10 | 10.6.x | 8.3 | MariaDB 10.11 | Composer |
 | drupal-11 | 11.4.x | 8.3 | MariaDB 10.11 | Composer |
+| drupal-12 | 12.0.0-rc (pre-release) | 8.5 | MariaDB 10.11 | Composer (`@rc`, Drush `14.x-dev`) |
 | drupal-cms-01 | Drupal CMS 1 (core 11.4.x) | 8.4 | MariaDB 11.8 | Composer (nginx) |
 | drupal-cms-02 | Drupal CMS 2 (core 11.4.x) | 8.4 | MariaDB 11.8 | Composer (nginx) |
 
@@ -32,6 +33,15 @@ versions are kept on the latest release *within their own major version*.
 - `vendor/`, `web/core`, contrib are gitignored — only `composer.json`/`composer.lock`
   are committed. CMS projects commit some scaffold files (`web/.htaccess`, etc.);
   scaffold changes after a core update are expected and should be committed.
+
+## Drupal 12
+
+D12 Standard ships no content types, no Olivero/Claro (front end uses
+`default_admin`), no `text_with_summary`, and a front page of `/admin/welcome`.
+`drupal-12/recipes/showcase_content` adds a Basic page type (`field_body` +
+`field_summary` for teasers), enables the `promoted_content` view and sets the
+front page to `/node`. Don't add contrib (e.g. Olivero 2.x) to restyle it.
+When 12.0.0 / Drush 14 are stable, tighten the constraints (see README).
 
 ## Legacy compatibility approach
 
@@ -74,7 +84,7 @@ continues where the abstract stops and carries no image of its own.
 ## Updating
 
 `./update-drupal [all|<dir>]` from the repo root runs `composer update -W` inside
-DDEV for 10, 11, CMS 1, CMS 2 and `composer install` for 8/9. It stays within
+DDEV for 10, 11, 12, CMS 1, CMS 2 and `composer install` for 8/9. It stays within
 existing constraints — no major-version bumps of core or contrib (that would be
 re-engineering). Check with `ddev composer outdated --direct --minor-only`.
 
