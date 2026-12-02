@@ -5,14 +5,14 @@ VALUES
 
 
 INSERT INTO `node`
-    (`lid`, `type`, `title`, `status`, `author`)
+    (`lid`, `type`, `title`, `status`, `author`, `timestamp`)
 VALUES
-    (1, 'story', 'How artificial intelligence is reshaping everyday life', 3, 1);
+    (1, 'story', 'How artificial intelligence is reshaping everyday life', 3, 1, UNIX_TIMESTAMP() - 0);
 
 INSERT INTO `node`
-    (`lid`, `type`, `title`, `status`, `author`)
+    (`lid`, `type`, `title`, `status`, `author`, `timestamp`)
 VALUES
-    (2, 'story', 'The enduring magic of Glastonbury', 3,1);
+    (2, 'story', 'The enduring magic of Glastonbury', 3,1, UNIX_TIMESTAMP() - 3600);
 
 
 INSERT INTO `story`
@@ -26,10 +26,10 @@ INSERT INTO `story`
 VALUES
     (2,'<img class="showcase-teaser-image" src="/showcase-images/glastonbury.jpg" alt="Aerial view of Glastonbury Festival at Worthy Farm" width="240" height="135" style="float:left;width:240px;max-width:42%;height:auto;margin:0 1em .5em 0">Glastonbury dazzled with legendary performances, groundbreaking art installations, and a vibrant celebration of music, culture, and sustainability.','<p>Glastonbury delivered another unforgettable chapter in the festival’s storied history, drawing music lovers from around the globe to Somerset’s iconic Worthy Farm. Each edition was marked by a diverse and electrifying lineup, with headline performances from both legendary acts and rising stars. The Pyramid Stage saw a triumphant return of classic rock icons, while the Other Stage pulsed with the energy of cutting-edge electronic and hip-hop artists, ensuring there was something for every musical taste.</p> <p>Beyond the music, Glastonbury continued its tradition of championing sustainability and community spirit. Festival organizers introduced new eco-friendly initiatives, including expanded recycling programs and innovative renewable energy solutions powering much of the site. Attendees embraced these efforts, making the festival one of the greenest yet.</p> <p>Art installations and immersive experiences dotted the landscape, transforming fields into vibrant galleries and interactive playgrounds. Workshops, talks, and wellness activities offered festival-goers opportunities for reflection and connection, reinforcing Glastonbury’s reputation as more than just a music festival—it’s a celebration of creativity, activism, and togetherness.</p> <p>As the sun set on another magical weekend, Glastonbury left attendees with lasting memories and a renewed sense of hope, proving once again why it remains the world’s most beloved festival.</p>');
 
-INSERT INTO `node` (`lid`, `type`, `title`, `status`, `author`) VALUES
-    (3, 'story', 'Arsenal''s return to the summit', 3, 1),
-    (4, 'story', 'The global rise of Nollywood', 3, 1),
-    (5, 'story', 'Poland''s transformation into a European leader', 3, 1);
+INSERT INTO `node` (`lid`, `type`, `title`, `status`, `author`, `timestamp`) VALUES
+    (3, 'story', 'Arsenal''s return to the summit', 3, 1, UNIX_TIMESTAMP() - 7200),
+    (4, 'story', 'The global rise of Nollywood', 3, 1, UNIX_TIMESTAMP() - 10800),
+    (5, 'story', 'Poland''s transformation into a European leader', 3, 1, UNIX_TIMESTAMP() - 14400);
 
 INSERT INTO `story` (`nid`, `abstrakt`, `body`) VALUES
     (3,'<img class="showcase-teaser-image" src="/showcase-images/arsenal-champs-2026.jpg" alt="Arsenal players celebrating with the Premier League trophy" width="240" height="135" style="float:left;width:240px;max-width:42%;height:auto;margin:0 1em .5em 0">Arsenal won the 2025/2026 Premier League and ended a 22-year wait through patient rebuilding, tactical clarity, and a squad ready for the pressure of a title race.','<p>Years of investment in young players, modern recruitment, and a clear identity produced a team capable of sustaining a challenge from the opening weeks to the final run-in.</p> <p>The side combined disciplined possession with aggressive pressing and a defence built to control matches. Leaders guided a core that had developed together, while competition for places ensured injuries did not derail the campaign. Victories against direct rivals strengthened belief.</p> <p>The title reflected the bond between team and supporters. The Emirates became an intense venue, and away support helped the players recover from setbacks. Arsenal returned to the summit through planning, tactical evolution, and faith in a group that turned promise into achievement.</p>'),
